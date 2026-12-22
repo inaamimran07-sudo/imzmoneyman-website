@@ -25,6 +25,8 @@ a{color:inherit;text-decoration:none}
 .wrap{width:min(1180px,100% - 40px);margin-inline:auto}
 .grain{position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 
+html{scroll-padding-top:30px}
+#about{scroll-margin-top:70px}
 /* nav */
 nav{position:fixed;top:14px;left:0;right:0;z-index:40}
 .nav-in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 10px 10px 20px;border:1px solid var(--line);border-radius:999px;background:rgba(10,9,14,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
@@ -37,7 +39,7 @@ nav{position:fixed;top:14px;left:0;right:0;z-index:40}
 .btn svg{width:18px;height:18px}
 .btn-kick{background:var(--kick);color:#071203;box-shadow:0 10px 40px -10px rgba(83,252,24,.6)}
 .btn-ghost{background:rgba(255,255,255,.06);border:1px solid var(--line);color:var(--ink)}
-.btn-sm{padding:10px 16px;font-size:14px}
+.btn-sm{padding:10px 16px;font-size:14px;white-space:nowrap}
 .dot{width:8px;height:8px;border-radius:50%;background:#071203;position:relative}
 .dot::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid #071203;animation:ping 1.6s infinite}
 @keyframes ping{0%{transform:scale(.6);opacity:1}100%{transform:scale(1.6);opacity:0}}
@@ -184,10 +186,14 @@ body.intro-on{overflow:hidden}
   .soc:not(.big) h3{font-size:19px}
   .soc:not(.big) .go{top:18px;right:18px;width:34px;height:34px}
   .nav-links{display:none}
+  .soc:last-child{grid-column:span 2;min-height:0}
   .biz{padding:44px 24px;border-radius:28px}
   section{padding:80px 0}
 }
-@media(max-width:420px){.soc:not(.big) p{font-size:13px}.hero-stats{gap:22px}}
+@media(max-width:420px){.soc:not(.big) p{font-size:13px}.soc:not(.big){padding:18px 16px}.soc:not(.big) .handle{font-size:12px}.hero-stats{gap:22px}
+  .nav-in{gap:10px;padding-left:16px}.nav-in .btn{padding:10px 14px;font-size:13px}
+  .mail code{font-size:clamp(13px,4.1vw,17px);padding:14px 16px;white-space:nowrap}}
+@media(max-width:350px){.logo{font-size:18px}.soc:not(.big) .handle{font-size:10.5px}.foot-soc{gap:6px;flex-wrap:wrap}}
 </style>
 </head>
 <body class="intro-on">
@@ -327,8 +333,8 @@ document.getElementById("socGrid").innerHTML = SOCIALS.map(s => `
 document.getElementById("footSoc").innerHTML = SOCIALS.map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener" aria-label="${esc(s.name)}">${icon(s.id)}</a>`).join("");
 const kick = SOCIALS.find(s => s.id === "kick");
 document.querySelectorAll('[data-link="kick"]').forEach(a => a.href = kick.url);
-const words = ["ImzMoneyMan","Live on Kick","IRL Manchester","Catch me on all socials","ImzMoneyMan"];
-document.getElementById("mq").innerHTML = [...words,...words,...words,...words].map(w => `<span>${esc(w)}</span>`).join("");
+const words = ["ImzMoneyMan","Live on Kick","IRL Manchester","Catch me on all socials"];
+document.getElementById("mq").innerHTML = [...words,...words,...words,...words,...words,...words].map(w => `<span>${esc(w)}</span>`).join("");
 
 document.getElementById("email").textContent = EMAIL;
 document.getElementById("mailBtn").href = "mailto:" + EMAIL + "?subject=" + encodeURIComponent("Collab / business enquiry");
